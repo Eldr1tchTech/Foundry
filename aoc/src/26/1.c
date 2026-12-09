@@ -1,18 +1,26 @@
-#include <fcntl.h>
+#define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
-#include <unistd.h>
+#include <stdlib.h>
 
-#include "containers/darr.h"
+#include "containers/darray.h"
 
 int main() {
-  // Open the input
-  int f = open("assets/26/1/input.txt", O_RDONLY);
-  if (f == -1) {
-    printf("Failed to open file\n");
+  FILE *f = fopen("assets/26/1/input.txt", "r");
+  if (!f) {
+    perror("fopen");
     return 1;
   }
 
-  int *res = darrnew(64, sizeof(int));
+  char *line = NULL;
+  size_t cap = 0;
+  ssize_t n = getline(&line, &cap, f);
 
-  close(f);
+  if (n >= 0) {
+    if (n > 0 && line[n - 1] == '\n')
+      line[n - 1] = '\0';
+    printf("first line: %s\n", line);
+  }
+
+  free(line);
+  fclose(f);
 }

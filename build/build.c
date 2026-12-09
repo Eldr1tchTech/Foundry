@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-void build_core_lib() {
+void build_foundry_lib() {
   char **srcs = darrnew(16, sizeof(char *));
   srcs = glob_into(srcs, "baselayer/src/**/*.c");
 
@@ -34,7 +34,7 @@ void build_tests() {
 
   // Include paths
   char **include_paths = darrnew(4, sizeof(char *));
-  char *ip[1] = {"-Icore"};
+  char *ip[1] = {"-Ifoundry"};
   darradd(include_paths, sizeof(ip) / sizeof(typeof(*ip)), &ip);
 
   // Link paths
@@ -75,7 +75,7 @@ void build_aoc() {
 
   // Include paths
   char **include_paths = darrnew(4, sizeof(char *));
-  char *ip[1] = {"-Icore"};
+  char *ip[1] = {"-Ifoundry"};
   darradd(include_paths, sizeof(ip) / sizeof(typeof(*ip)), &ip);
 
   // Link paths
@@ -123,7 +123,7 @@ int main(int argc, char **argv) {
     }
   } else {
     printf("Building Library...\n");
-    build_core_lib();
+    build_foundry_lib();
 
     printf("Building Tests...\n");
     build_tests();

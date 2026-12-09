@@ -131,9 +131,8 @@ void rebuild_if_stale() {
 
     char **rebuild_cmd_darr = darrnew(8, sizeof(char *));
     char *rebuild_cmd[] = {"cc", "build/build.c", "-o", "build/bin/build"};
-    rebuild_cmd_darr = darradd(
-        rebuild_cmd_darr, sizeof(rebuild_cmd) / sizeof(typeof(*rebuild_cmd)),
-        &rebuild_cmd);
+    darradd(rebuild_cmd_darr,
+            sizeof(rebuild_cmd) / sizeof(typeof(*rebuild_cmd)), &rebuild_cmd);
 
     run_command(rebuild_cmd_darr);
     darrfree(rebuild_cmd_darr);
@@ -170,7 +169,7 @@ char **collect_files_conditional(char **darr, char *dir,
           exit(EXIT_FAILURE);
         } else {
           char *s = strdup(path);
-          darr = darradd(darr, 1, &s);
+          darradd(darr, 1, &s);
         }
       }
 
@@ -229,36 +228,36 @@ char **glob_into(char **darr, const char *pattern) {
 // ==== Command Handling =============================
 char **build_command(char **darr, project_t p) {
   char *a = strdup("cc");
-  darr = darradd(darr, 1, &a);
+  darradd(darr, 1, &a);
 
   if (p.kind == OUTPUT_KIND_SHARED_LIB) {
     // Shared Lib stuff
     a = strdup("-fPIC");
-    darr = darradd(darr, 1, &a);
+    darradd(darr, 1, &a);
     a = strdup("-shared");
-    darr = darradd(darr, 1, &a);
+    darradd(darr, 1, &a);
   } else if (p.kind == OUTPUT_KIND_EXE) {
     if (p.flags_darr)
-      darr = darradddarr(darr, p.flags_darr);
+      darradddarr(darr, p.flags_darr);
     if (p.defines_darr)
-      darr = darradddarr(darr, p.defines_darr);
+      darradddarr(darr, p.defines_darr);
     if (p.include_paths_darr)
-      darr = darradddarr(darr, p.include_paths_darr);
+      darradddarr(darr, p.include_paths_darr);
   }
 
-  darr = darradddarr(darr, p.sources_darr);
+  darradddarr(darr, p.sources_darr);
 
   if (p.kind == OUTPUT_KIND_EXE) {
     if (p.link_paths_darr)
-      darr = darradddarr(darr, p.link_paths_darr);
+      darradddarr(darr, p.link_paths_darr);
     if (p.libs_darr)
-      darr = darradddarr(darr, p.libs_darr);
+      darradddarr(darr, p.libs_darr);
   }
 
   a = strdup("-o");
-  darr = darradd(darr, 1, &a);
+  darradd(darr, 1, &a);
 
-  darr = darradd(darr, 1, &p.output);
+  darradd(darr, 1, &p.output);
 
   return darr;
 }
