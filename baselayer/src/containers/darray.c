@@ -14,6 +14,9 @@ darr_hdr_t *hdr_from_darr(darray darr) {
   return (darr_hdr_t *)((char *)darr - sizeof(darr_hdr_t));
 }
 
+// ==== Internals ===============================
+void _darrsetlen(darray darr, size_t len) { hdr_from_darr(darr)->length = len; }
+
 darray darrnew(size_t size, size_t stride) {
   size_t data_size = size * stride;
   darr_hdr_t *darr_hdr = malloc(sizeof(darr_hdr_t) + data_size);

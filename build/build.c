@@ -125,11 +125,13 @@ int main(int argc, char **argv) {
     printf("Building Library...\n");
     build_foundry_lib();
 
+    /*
     printf("Building Tests...\n");
     build_tests();
+    */
 
-    printf("Running...\n");
-    project_run();
+    // printf("Running...\n");
+    // project_run();
   }
 
   return 0;

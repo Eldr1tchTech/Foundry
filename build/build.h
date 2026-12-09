@@ -94,7 +94,7 @@ darr_hdr_t *darr_grow(darr_hdr_t *darr_hdr, size_t new_size) {
   return darr_hdr;
 }
 
-darray darradd(darray darr, size_t item_count, void *item) {
+darray _darradd(darray darr, size_t item_count, void *item) {
   darr_hdr_t *darr_hdr = hdr_from_darr(darr);
 
   if (darr_hdr->length + item_count > darr_hdr->size) {
