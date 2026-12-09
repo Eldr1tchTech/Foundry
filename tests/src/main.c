@@ -1,5 +1,3 @@
-#include "util/logger_tests.h"
+#include "core/util/logger_tests.h"
 
-int main(void) {
-    return logger_tests();
-}
+int main(void) { return logger_tests(); }

@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+
 #include <stdlib.h>
 #define FOUNDRY_BUILD_IMPLEMENTATION
 #include "build.h"
