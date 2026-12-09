@@ -18,9 +18,9 @@ typedef void *darray;
 darray darrnew(size_t size, size_t stride);
 void darrfree(darray darr);
 size_t darrlen(darray darr);
-darray darradd(darray darr, size_t item_count, void *item);
-#define darradddarr(darr, addition)                                            \
-  darr = darradd(darr, darrlen(addition), addition)
+darray _darradd(darray darr, size_t item_count, void *item);
+#define darradd(darr, item_count, item) darr = _darradd(darr, item_count, item)
+#define darradddarr(darr, addition) darradd(darr, darrlen(addition), addition)
 
 #define darr_foreach(darr, elem)                                               \
   for (typeof(darr) elem = (darr), elem##_end = elem + darrlen(darr);          \
