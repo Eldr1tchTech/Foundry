@@ -1,7 +1,9 @@
 #include "logger.h"
 
+#include <errno.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
 #define X_COLOR(name, color, tag) color,
 const char *log_colors[] = {LOG_LEVELS(X_COLOR)};
@@ -21,8 +23,14 @@ void logger_log(LOG_LEVEL log_level, char *format, ...) {
   // print content
   vprintf(format, args);
 
+  if (log_level == LOG_LEVEL_ERROR || log_level == LOG_LEVEL_FATAL) {
+    printf(": %s", strerror(errno));
+  }
+
   // reset
   printf(ANSI_RESET "\n");
 
   va_end(args);
 }
+
+// reset

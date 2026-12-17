@@ -1,7 +1,4 @@
 #include "IO/async_io.h"
-#include "containers/darray.h"
-#include "defines.h"
-#include "vendor/sds.h"
 
 int main() {
   // Open file

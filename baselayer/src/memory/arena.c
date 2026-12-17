@@ -1,9 +1,8 @@
 #include "arena.h"
 
-#include "memory/allocator.h"
+#include "memory/cmem.h"
 #include "util/logger.h"
 
-#include <stddef.h>
 #include <sys/mman.h>
 
 typedef struct arena_t {
@@ -27,15 +26,16 @@ void arena_create(arena_t *arena, size_t size) {
     LOG_ERROR("arena_create - mmap failed.");
     arena->block = nullptr;
     arena->size = 0;
-    arena->offset = 0;
+
     arena->base.alloc = nullptr;
     arena->base.free = nullptr;
-    return;
+  } else {
+    arena->size = size;
+    arena->base.alloc = arena_alloc_fn;
+    arena->base.free = arena_free_fn;
   }
-  arena->size = size;
+
   arena->offset = 0;
-  arena->base.alloc = arena_alloc_fn;
-  arena->base.free = arena_free_fn;
 }
 
 void arena_destroy(arena_t *arena) {
@@ -45,15 +45,22 @@ void arena_destroy(arena_t *arena) {
   }
 }
 
-// TODO: Figure out alignment
-void *arena_alloc(arena_t *arena, size_t size) {
-  if (arena->offset + size > arena->size) {
+void *arena_alloc_aligned(arena_t *arena, size_t size, size_t align) {
+  uintptr_t base = (uintptr_t)arena->block;
+  uintptr_t aligned = align_up(base + arena->offset, align);
+  size_t start = aligned - base;
+
+  if (start > arena->size || size > arena->size - start) {
     LOG_INFO("arena_alloc - arena out of memory.");
     return nullptr;
   }
 
-  arena->offset += size;
-  return arena->block + arena->offset - size;
+  arena->offset = start + size;
+  return (void *)aligned;
+}
+
+void *arena_alloc(arena_t *arena, size_t size) {
+  return arena_alloc_aligned(arena, size, alignof(max_align_t));
 }
 
 void arena_reset(arena_t *arena) { arena->offset = 0; }
