@@ -1,10 +1,10 @@
 #include "ring_helper.h"
 
 #include "util/logger.h"
-#include <asm-generic/errno-base.h>
+#include "util/protothread.h"
 #include <liburing.h>
-#include <liburing/io_uring.h>
 #include <stddef.h>
+#include <string.h>
 
 typedef void (*ring_helper_completion_fn)(ring_helper_op_data_t *op_data,
                                           int res, unsigned flags);
@@ -83,6 +83,6 @@ void ring_helper_tick(bool block) {
 
   int ret = io_uring_submit_and_wait(&state.ring, (block && n == 0) ? 1 : 0);
   if (ret < 0 && ret != -EINTR && ret != -EAGAIN && ret != -EBUSY) {
-    LOG_ERROR("ring_helper_tick - ")
+    LOG_ERROR("ring_helper_tick - %s", strerror(-ret));
   }
 }

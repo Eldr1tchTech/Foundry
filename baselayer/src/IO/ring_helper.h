@@ -1,7 +1,5 @@
 #pragma once
 
-#include "util/protothread.h"
-
 #include <liburing.h>
 
 typedef struct ring_helper_op_data_t ring_helper_op_data_t;
