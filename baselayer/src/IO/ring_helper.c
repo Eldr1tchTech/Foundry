@@ -1,13 +1,9 @@
 #include "ring_helper.h"
 
 #include "util/logger.h"
-#include "util/protothread.h"
 #include <liburing.h>
 #include <stddef.h>
 #include <string.h>
-
-typedef void (*ring_helper_completion_fn)(ring_helper_op_data_t *op_data,
-                                          int res, unsigned flags);
 
 typedef struct ring_helper_op_data_t {
   ring_helper_completion_fn completion_fn;
@@ -56,7 +52,7 @@ struct io_uring_sqe *ring_helper_get_sqe() {
 
 static size_t dispatch(ring_helper_op_data_t *op_data, int res,
                        unsigned flags) {
-  op_data->completion_fn(op_data, res, flags);
+  op_data->completion_fn(op_data->pt, res, flags);
 }
 
 static size_t drain() {

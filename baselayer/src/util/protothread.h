@@ -29,14 +29,14 @@ typedef struct protothread_state {
 
 #define PT_AWAIT(pt_ptr, task)                                                 \
   do {                                                                         \
-    (pt_ptr).resume_label = &&PT_LABEL_NAME;                                   \
+    (pt_ptr)->resume_label = &&PT_LABEL_NAME;                                  \
     task;                                                                      \
     return;                                                                    \
   PT_LABEL_NAME:;                                                              \
   } while (0)
 
 #define PT_END(pt_ptr)                                                         \
-  (pt_ptr).resume_label = nullptr;                                             \
-  if ((pt_ptr).caller) {                                                       \
+  (pt_ptr)->resume_label = nullptr;                                            \
+  if ((pt_ptr)->caller) {                                                      \
     (pt_ptr)->caller->self((pt_ptr)->caller);                                  \
   }

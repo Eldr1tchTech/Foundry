@@ -13,6 +13,8 @@ typedef struct allocator_t {
   void (*free)(allocator_t *self, void *block);
 } allocator_t;
 
+allocator_t ALLOC_G;
+
 #define memnew(allocator, T, ...)                                              \
   ({                                                                           \
     T *_p = (allocator)->alloc((allocator), sizeof(T));                        \

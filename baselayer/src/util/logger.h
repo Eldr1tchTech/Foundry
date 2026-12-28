@@ -30,8 +30,9 @@ void logger_log(LOG_LEVEL log_level, char *format, ...);
 #define LOG_FATAL(fmt, ...)                                                    \
   do {                                                                         \
     logger_log(LOG_LEVEL_FATAL, fmt, ##__VA_ARGS__);                           \
-    exit();                                                                    \
-    while (0)
+    exit(EXIT_FAILURE);                                                        \
+  } while (0)
+
 #define LOG_ERROR(fmt, ...) logger_log(LOG_LEVEL_ERROR, fmt, ##__VA_ARGS__)
 #define LOG_WARNING(fmt, ...) logger_log(LOG_LEVEL_WARNING, fmt, ##__VA_ARGS__)
 #define LOG_DEBUG(fmt, ...) logger_log(LOG_LEVEL_DEBUG, fmt, ##__VA_ARGS__)

@@ -2,8 +2,14 @@
 
 #include "defines.h"
 
-typedef struct arena_t arena_t;
+#include "memory/cmem.h"
 
+typedef struct arena_t {
+  allocator_t base;
+  void *block;
+  size_t size;
+  size_t offset;
+} arena_t;
 void arena_create(arena_t *arena, size_t size);
 void arena_destroy(arena_t *arena);
 

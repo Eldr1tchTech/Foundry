@@ -1,16 +1,8 @@
 #include "arena.h"
 
-#include "memory/cmem.h"
 #include "util/logger.h"
 
 #include <sys/mman.h>
-
-typedef struct arena_t {
-  allocator_t base;
-  void *block;
-  size_t size;
-  size_t offset;
-} arena_t;
 
 void *arena_alloc_fn(allocator_t *self, size_t size) {
   return arena_alloc((arena_t *)self, size);

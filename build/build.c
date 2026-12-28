@@ -11,7 +11,22 @@ void build_foundry_lib() {
   char **srcs = darrnew(16, sizeof(char *));
   srcs = glob_into(srcs, "baselayer/src/**/*.c");
 
+  char **flags = darrnew(1, sizeof(char *));
+  char *f = "-std=gnu23";
+  darradd(flags, 1, &f);
+
+  char **includes = darrnew(1, sizeof(char *));
+  char *i = "-Ibaselayer/src";
+  darradd(flags, 1, &i);
+
+  char **libs = darrnew(1, sizeof(char *));
+  char *l = "-luring";
+  darradd(flags, 1, &l);
+
   project_t p = {.kind = OUTPUT_KIND_SHARED_LIB,
+                 .flags_darr = flags,
+                 .include_paths_darr = includes,
+                 .libs_darr = libs,
                  .sources_darr = srcs,
                  .output = strdup("build/bin/libfoundry.so")};
 
@@ -19,6 +34,9 @@ void build_foundry_lib() {
   run_command(cmd);
 
   darrfree(cmd);
+  darrfree(libs);
+  darrfree(includes);
+  darrfree(flags);
   darrfree(srcs);
   free(p.output);
 }

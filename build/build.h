@@ -231,19 +231,18 @@ char **build_command(char **darr, project_t p) {
   darradd(darr, 1, &a);
 
   if (p.kind == OUTPUT_KIND_SHARED_LIB) {
-    // Shared Lib stuff
     a = strdup("-fPIC");
     darradd(darr, 1, &a);
     a = strdup("-shared");
     darradd(darr, 1, &a);
-  } else if (p.kind == OUTPUT_KIND_EXE) {
-    if (p.flags_darr)
-      darradddarr(darr, p.flags_darr);
-    if (p.defines_darr)
-      darradddarr(darr, p.defines_darr);
-    if (p.include_paths_darr)
-      darradddarr(darr, p.include_paths_darr);
   }
+
+  if (p.flags_darr)
+    darradddarr(darr, p.flags_darr);
+  if (p.defines_darr)
+    darradddarr(darr, p.defines_darr);
+  if (p.include_paths_darr)
+    darradddarr(darr, p.include_paths_darr);
 
   darradddarr(darr, p.sources_darr);
 
@@ -256,7 +255,6 @@ char **build_command(char **darr, project_t p) {
 
   a = strdup("-o");
   darradd(darr, 1, &a);
-
   darradd(darr, 1, &p.output);
 
   return darr;

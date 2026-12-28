@@ -17,8 +17,6 @@ void async_io_tick();
 typedef struct file_t {
   int ref; // fd or slot
   size_t refs;
-  sds name;
-  sds path;
   struct statx statx_buff;
 } file_t;
 
