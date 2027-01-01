@@ -1,6 +1,8 @@
 #include "IO/async_io.h"
 #include "memory/arena.h"
 #include "memory/cmem.h"
+#include "util/protothread.h"
+#include "vendor/sds.h"
 
 int main() {
   // ==== Init ================
@@ -12,6 +14,16 @@ int main() {
 
   // Open file
   // async open
+  file_t f = {0};
+  sds path = sdsnew("assets/26/1/input.txt");
+  async_open_file_args_t open_args = {
+      .f = &f,
+      .path = path,
+  };
+  protothread_state open_pt = {.locals = &open_args};
+  async_io_open_file(&open_pt);
+
+  PT_AWAIT(&open_pt, async_io_tick());
 
   // Read all data into an map<num, count> (teachnically a darr of structs)
   // read a line into an sds, convert to int, check if in map, increase if so,
@@ -25,4 +37,7 @@ int main() {
 
   // ==== Shutdown ===========
   async_io_shutdown();
+
+  ALLOC_G = (allocator_t){0};
+  arena_destroy(&arena);
 }

@@ -12,6 +12,7 @@ typedef struct protothread_state {
   struct protothread_state *caller;
   void *locals;
   int error;
+  bool done;
 } protothread_state;
 
 // Aliasing
@@ -27,13 +28,18 @@ typedef struct protothread_state {
       goto *(pt_ptr)->resume_label;                                            \
   } while (0);
 
-#define PT_AWAIT(pt_ptr, task)                                                 \
+#define PT_ASYNC(pt_ptr, task)                                                 \
   do {                                                                         \
     (pt_ptr)->resume_label = &&PT_LABEL_NAME;                                  \
     task;                                                                      \
     return;                                                                    \
   PT_LABEL_NAME:;                                                              \
   } while (0)
+
+#define PT_AWAIT(pt_ptr, poll_fn)                                              \
+  while (!(pt_ptr)->done) {                                                    \
+    poll_fn;                                                                   \
+  }
 
 #define PT_END(pt_ptr)                                                         \
   (pt_ptr)->resume_label = nullptr;                                            \
