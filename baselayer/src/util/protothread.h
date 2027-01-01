@@ -43,6 +43,7 @@ typedef struct protothread_state {
 
 #define PT_END(pt_ptr)                                                         \
   (pt_ptr)->resume_label = nullptr;                                            \
+  (pt_ptr)->done = true;                                                       \
   if ((pt_ptr)->caller) {                                                      \
     (pt_ptr)->caller->self((pt_ptr)->caller);                                  \
   }

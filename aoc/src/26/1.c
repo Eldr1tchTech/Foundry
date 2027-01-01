@@ -1,6 +1,7 @@
 #include "IO/async_io.h"
 #include "memory/arena.h"
 #include "memory/cmem.h"
+#include "util/logger.h"
 #include "util/protothread.h"
 #include "vendor/sds.h"
 
@@ -19,6 +20,11 @@ int main() {
   async_open_file_args_t open_args = {
       .f = &f,
       .path = path,
+      .how =
+          {
+              .flags = O_RDONLY,
+              .resolve = RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS,
+          },
   };
   protothread_state open_pt = {.locals = &open_args};
   async_io_open_file(&open_pt);
@@ -28,6 +34,8 @@ int main() {
   // Read all data into an map<num, count> (teachnically a darr of structs)
   // read a line into an sds, convert to int, check if in map, increase if so,
   // otherwise add with count 1
+
+  int map[900];
 
   // Sort map
   // sort the map by count

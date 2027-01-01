@@ -5,6 +5,7 @@
 
 #include <fcntl.h>
 #include <linux/fs.h>
+#include <linux/openat2.h>
 #include <linux/stat.h>
 #include <stddef.h>
 
@@ -23,6 +24,7 @@ typedef struct file_t {
 typedef struct async_open_file_args_t {
   sds path;
   file_t *f;
+  struct open_how how;
 } async_open_file_args_t;
 
 void async_io_open_file(protothread_state *pt);

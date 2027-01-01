@@ -2,6 +2,7 @@
 #include "IO/ring_helper.h"
 #include "memory/cmem.h"
 #include "util/logger.h"
+#include "util/protothread.h"
 #include <fcntl.h>
 
 // TODO: Add an LRU_cache
@@ -29,17 +30,13 @@ void async_io_open_file(protothread_state *pt) {
 
   PT_BEGIN(pt, async_io_open_file);
 
-  struct open_how how = {
-      .flags = O_RDONLY,
-      .resolve = RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS,
-  };
-
   ring_helper_op_data_t *op_data =
       memnew(ALLOC_G, ring_helper_op_data_t, .pt = pt,
              .completion_fn = async_open_file_completion_fn);
 
-  PT_AWAIT(pt, ring_helper_queue(openat2_direct, op_data, AT_FDCWD,
-                                 locals->path, &how, IORING_FILE_INDEX_ALLOC));
+  PT_ASYNC(pt,
+           ring_helper_queue(openat2_direct, op_data, AT_FDCWD, locals->path,
+                             &locals->how, IORING_FILE_INDEX_ALLOC));
 
   PT_END(pt);
 }
@@ -54,4 +51,19 @@ bool async_io_close_file(file_t *f) {
   }
 }
 
-void async_io_read_file(protothread_state *pt);
+void async_read_file_completion_fn(protothread_state *pt, int res,
+                                   unsigned flags) {}
+
+void async_io_read_file(protothread_state *pt) {
+  async_read_file_args_t *locals = pt->locals;
+
+  PT_BEGIN(pt, async_io_read_file);
+
+  ring_helper_op_data_t *op_data =
+      memnew(ALLOC_G, ring_helper_op_data_t, .pt = pt,
+             .completion_fn = async_read_file_completion_fn);
+
+  PT_ASYNC(pt, ring_helper_queue(read, op_data, locals->f->ref));
+
+  PT_END(pt);
+}
