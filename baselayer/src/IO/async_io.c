@@ -35,7 +35,7 @@ void async_io_open_file(protothread_state *pt) {
   };
 
   ring_helper_op_data_t *op_data =
-      memnew(&ALLOC_G, ring_helper_op_data_t, .pt = pt,
+      memnew(ALLOC_G, ring_helper_op_data_t, .pt = pt,
              .completion_fn = async_open_file_completion_fn);
 
   PT_AWAIT(pt, ring_helper_queue(openat2_direct, op_data, AT_FDCWD,

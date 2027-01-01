@@ -8,7 +8,7 @@ int main() {
   // ==== Init ================
   arena_t arena = {0};
   arena_create(&arena, 1024 * 1024 * 4);
-  ALLOC_G = arena.base;
+  ALLOC_G = &arena.base;
 
   async_io_init();
 
@@ -38,6 +38,6 @@ int main() {
   // ==== Shutdown ===========
   async_io_shutdown();
 
-  ALLOC_G = (allocator_t){0};
+  ALLOC_G = nullptr;
   arena_destroy(&arena);
 }
